@@ -270,9 +270,9 @@ module Capybara
       def switch_to_frame(locator)
         handle = case locator
                  when Capybara::Node::Element
-                   locator.native.node.description["frameId"]
+                   locator.native.node.frame_id
                  when Capybara::Cuprite::Node
-                   locator.node.description["frameId"]
+                   locator.node.frame_id
                  when :parent, :top
                    locator
                  end
