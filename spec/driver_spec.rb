@@ -192,8 +192,8 @@ describe Capybara::Cuprite::Driver do
     it "saves downloads to Capybara.save_path by default" do
       file = @driver.browser.await_download! { @session.visit("/cuprite/attachment.txt") }
 
-      expect(file["suggestedFilename"]).to eq("attachment.txt")
-      expect(file["state"]).to eq("completed")
+      expect(file.suggested_filename).to eq("attachment.txt")
+      expect(file).to be_completed
       expect(File.read(File.join(Capybara.save_path, "attachment.txt"))).to eq("attachment contents")
     end
 

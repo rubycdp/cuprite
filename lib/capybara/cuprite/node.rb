@@ -175,7 +175,7 @@ module Capybara
 
       # @return [String] the lowercase tag name, `"ShadowRoot"` for a shadow root
       def tag_name
-        @tag_name ||= node.description["shadowRootType"] ? "ShadowRoot" : node.description["nodeName"].downcase
+        @tag_name ||= node.node_type == 11 ? "ShadowRoot" : node.tag_name
       end
 
       # @return [Boolean]
@@ -244,8 +244,8 @@ module Capybara
       def hover
         command do
           js(:scrollIntoViewport)
-          x, y = pinpoint
-          driver.current_page.command("Input.dispatchMouseEvent", type: "mouseMoved", x: x, y: y)
+          x, y = node.pinpoint
+          driver.current_page.mouse.move(x: x, y: y)
         end
       end
 
@@ -424,19 +424,11 @@ module Capybara
         # will be raised that we detected another element at this position.
         return if offset.any?
 
-        x, y = pinpoint
+        x, y = node.pinpoint
         js(:mouseEventTest, name.to_s, x, y)
       rescue Ferrum::JavaScriptError => e
         raise MouseEventFailed, e.message if e.class_name == "MouseEventFailed"
         raise ObsoleteNode.new(self, e.response) if e.class_name == "ObsoleteNode"
-
-        raise
-      end
-
-      def pinpoint(**options)
-        node.pinpoint(**options)
-      rescue Ferrum::BrowserError => e
-        raise MouseEventFailed, "MouseEventFailed: click, none, 0, 0" if e.message == "Could not compute content quads."
 
         raise
       end

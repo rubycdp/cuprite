@@ -395,6 +395,17 @@ describe Capybara::Cuprite::Node do
     end
   end
 
+  describe "#tag_name" do
+    it "returns the tag name without describing the node" do
+      @session.visit("/cuprite/index")
+      node = @session.find(".//a")
+      allow(@driver.current_page).to receive(:command).and_call_original
+
+      expect(node.tag_name).to eq("a")
+      expect(@driver.current_page).not_to have_received(:command).with("DOM.describeNode", anything)
+    end
+  end
+
   describe "#value" do
     it "returns the selected options of a multiple select, those in an optgroup too" do
       @session.visit("/cuprite/with_js")
