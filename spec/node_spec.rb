@@ -24,6 +24,15 @@ describe Capybara::Cuprite::Node do
       expect { node.text }.to raise_error(Capybara::Cuprite::ObsoleteNode)
     end
 
+    it "raises ObsoleteNode when a navigation cuts off the command" do
+      @session.visit("/cuprite/with_js")
+      node = @session.find(:css, "#remove_me").native
+      error = Ferrum::ExecutionContextDestroyedError.new({ "message" => "Inspected target navigated or closed" })
+      allow(node.node).to receive(:evaluate).with("this.isConnected").and_raise(error)
+
+      expect { node.visible_text }.to raise_error(Capybara::Cuprite::ObsoleteNode)
+    end
+
     it "returns empty text for an element with all children hidden" do
       @session.visit("/cuprite/visible")
 
@@ -533,6 +542,18 @@ describe Capybara::Cuprite::Node do
         node = element.native.node
         allow(node).to receive(:evaluate).and_call_original
         allow(node).to receive(:evaluate).with("this.blur(); this.focus()").and_raise(Ferrum::NoExecutionContextError)
+
+        element.native.set("Hello")
+
+        expect(element.value).to eq("Hello")
+      end
+
+      it "sets the value when a navigation cuts off the refocus" do
+        element = @session.find(:css, "#change_me")
+        node = element.native.node
+        error = Ferrum::ExecutionContextDestroyedError.new({ "message" => "Inspected target navigated or closed" })
+        allow(node).to receive(:evaluate).and_call_original
+        allow(node).to receive(:evaluate).with("this.blur(); this.focus()").and_raise(error)
 
         element.native.set("Hello")
 
@@ -1084,6 +1105,17 @@ describe Capybara::Cuprite::Node do
       items = @session.find(:css, "#items").base
 
       expect(items.find_css("p", texts: %w[Shown])).to be_empty
+    end
+
+    it "raises ObsoleteNode when the node belongs to another JavaScript world" do
+      @session.visit("/cuprite/find_hints")
+      items = @session.find(:css, "#items").base
+      error = Ferrum::ForeignObjectError.new(
+        { "message" => "Argument should belong to the same JavaScript world as target object" }
+      )
+      allow(Capybara::Cuprite::Finder).to receive(:find).and_raise(error)
+
+      expect { items.find_css("p") }.to raise_error(Capybara::Cuprite::ObsoleteNode)
     end
   end
 

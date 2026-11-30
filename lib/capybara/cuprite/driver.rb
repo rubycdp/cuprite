@@ -379,7 +379,9 @@ module Capybara
          Capybara::Cuprite::MouseEventFailed,
          Ferrum::CoordinatesNotFoundError,
          Ferrum::NoExecutionContextError,
-         Ferrum::NodeNotFoundError]
+         Ferrum::ExecutionContextDestroyedError,
+         Ferrum::NodeNotFoundError,
+         Ferrum::ForeignObjectError]
       end
 
       # Accepts the dialog the block opens.

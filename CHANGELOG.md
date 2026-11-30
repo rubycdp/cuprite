@@ -3,6 +3,9 @@
 ### Added
 
 ### Changed
+- Ferrum's `ExecutionContextDestroyedError` and `ForeignObjectError`, which replace `NodeNotFoundError` for a command
+  cut off by a navigation and for a node from another page or world, raise `ObsoleteNode` from node commands and make
+  Capybara find the element again
 - Breaking: `driver.browser` is a plain `Ferrum::Browser`, whose `page` is the first window. `driver.current_page` is
   the window Capybara switched to. Cuprite sets every page up through Ferrum's `on_page` [#399]
 - Breaking: `browser.go_to` no longer raises `PendingConnectionsError`, `visit` does, and `browser.resize` and
