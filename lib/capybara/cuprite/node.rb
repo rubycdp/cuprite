@@ -245,7 +245,7 @@ module Capybara
         command do
           js(:scrollIntoViewport)
           x, y = node.pinpoint
-          driver.current_page.command("Input.dispatchMouseEvent", type: "mouseMoved", x: x, y: y)
+          driver.current_page.mouse.move(x: x, y: y)
         end
       end
 
