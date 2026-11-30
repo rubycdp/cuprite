@@ -96,8 +96,6 @@ module Capybara
 
       def before_click: (Symbol | String name, ?(offset | Hash[untyped, untyped]) offset) -> void
 
-      def pinpoint: (?x: Numeric, ?y: Numeric, ?position: :center | :top) -> [Float, Float]
-
       def drag: (Ferrum::Node other, Array[Symbol] modifiers, Hash[Symbol, untyped] options) -> void
 
       def drop_offset: (Numeric? x, Numeric? y, (String | Symbol)? position) -> offset?
