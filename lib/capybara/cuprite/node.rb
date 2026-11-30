@@ -175,7 +175,7 @@ module Capybara
 
       # @return [String] the lowercase tag name, `"ShadowRoot"` for a shadow root
       def tag_name
-        @tag_name ||= node.description["shadowRootType"] ? "ShadowRoot" : node.description["nodeName"].downcase
+        @tag_name ||= node.node_type == 11 ? "ShadowRoot" : node.tag_name
       end
 
       # @return [Boolean]
