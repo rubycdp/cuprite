@@ -370,7 +370,7 @@ module Capybara
 
       # @return [Node, nil] the open shadow root of the element
       def shadow_root
-        root = driver.current_frame.evaluate("node.shadowRoot", node: node)
+        root = node.evaluate("this.shadowRoot")
         root && self.class.new(driver, root)
       end
 
