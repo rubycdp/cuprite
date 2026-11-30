@@ -457,7 +457,7 @@ module Capybara
 
       def reset_browser
         @windows.clear
-        browser.reset
+        browser.contexts.reset
       rescue Ferrum::DeadBrowserError
         browser.restart
       ensure
