@@ -66,7 +66,7 @@ module Capybara
 
         def refocus
           node.evaluate("this.blur(); this.focus()")
-        rescue Ferrum::NodeNotFoundError, Ferrum::NoExecutionContextError
+        rescue Ferrum::NodeNotFoundError, Ferrum::NoExecutionContextError, Ferrum::ExecutionContextDestroyedError
           nil
         end
       end

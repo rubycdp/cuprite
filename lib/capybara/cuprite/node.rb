@@ -397,7 +397,7 @@ module Capybara
         raise ObsoleteNode.new(self, nil) unless node.evaluate("this.isConnected")
 
         check_modals { block_given? ? yield : js(function, *args) }
-      rescue Ferrum::NodeNotFoundError => e
+      rescue Ferrum::NodeNotFoundError, Ferrum::ForeignObjectError, Ferrum::ExecutionContextDestroyedError => e
         raise ObsoleteNode.new(self, e.response)
       end
 

@@ -36,6 +36,12 @@ module Ferrum
   class NoExecutionContextError < BrowserError
   end
 
+  class ExecutionContextDestroyedError < BrowserError
+  end
+
+  class ForeignObjectError < BrowserError
+  end
+
   class JavaScriptError < BrowserError
     def class_name: () -> String?
   end
