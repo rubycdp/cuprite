@@ -123,8 +123,7 @@ module Capybara
         @page_closed = false
         @windows = {}
 
-        @options[:extensions] ||= []
-        @options[:extensions] << EXTENSION
+        @options[:init_scripts] = [*@options[:init_scripts], EXTENSION]
 
         @screen_size = @options.delete(:screen_size)
         @screen_size ||= DEFAULT_MAXIMIZE_SCREEN_SIZE
