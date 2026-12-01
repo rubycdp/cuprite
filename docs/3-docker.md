@@ -11,17 +11,7 @@ because it runs as `root`, enable Ferrum's container mode:
 Capybara::Cuprite::Driver.new(app, dockerize: true)
 ```
 
-The `:dockerize` option requires Ferrum 0.17.2 or newer. With an older Ferrum
-version, pass the browser option explicitly:
-
-```ruby
-Capybara::Cuprite::Driver.new(
-  app,
-  browser_options: { "no-sandbox" => nil }
-)
-```
-
-Both approaches disable the browser's sandbox, so do not use them merely
+It disables the browser's sandbox, so do not use it merely
 because Docker is involved. Prefer running the browser as a non-root user with
 a working sandbox when possible.
 

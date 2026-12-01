@@ -11,7 +11,7 @@ cleared at the end of every test.
 cookies = page.driver.current_page.cookies
 cookies.set(name: "stealth", value: "omg", path: "/", expires: Time.now + 3600)
 cookies["stealth"].value # => "omg"
-cookies.all # => { "stealth" => #<Ferrum::Cookies::Cookie ...> }
+cookies.to_a # => [#<Ferrum::Cookies::Cookie ...>]
 cookies.remove(name: "stealth")
 cookies.clear
 ```

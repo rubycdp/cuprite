@@ -1,6 +1,7 @@
 ## [Unreleased](https://github.com/rubycdp/cuprite/compare/v0.22...main) ##
 
 ### Added
+- [Upgrading to 1.0](docs/19-upgrading.md) lists every breaking change since 0.20
 
 ### Changed
 

@@ -20,7 +20,7 @@ exchange.request.url # => "http://127.0.0.1:3000/"
 exchange.response.status # => 200
 
 traffic.select(&:blocked?)
-page.driver.current_page.network.clear(:traffic)
+page.driver.current_page.network.clear_traffic
 ```
 
 #### wait_idle(\*\*options) : `true` | `nil`
@@ -39,12 +39,12 @@ click_button "Save"
 page.driver.current_page.network.wait_idle
 ```
 
-#### clear(:cache)
+#### clear_cache
 
-Clears the browser cache.
+Clears the browser's HTTP cache.
 
 ```ruby
-page.driver.current_page.network.clear(:cache)
+page.driver.current_page.network.clear_cache
 ```
 
 #### await_navigation(\*\*options) { ... }
