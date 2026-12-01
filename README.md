@@ -179,7 +179,7 @@ page.driver.refresh
 
 Please note that network traffic is not cleared when you visit new page. You can
 manually clear the network traffic by calling
-`page.driver.current_page.network.clear(:traffic)` or `page.driver.reset!`
+`page.driver.current_page.network.clear_traffic` or `page.driver.reset!`
 
 * `page.driver.current_page.await_navigation(watch: 1) { ... }` runs the block and
 waits until the page it navigates to is loaded, or the timeout passes. A click
