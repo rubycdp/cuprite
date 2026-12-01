@@ -43,17 +43,7 @@ because it runs as `root`—enable Ferrum's container mode:
 Capybara::Cuprite::Driver.new(app, dockerize: true)
 ```
 
-The `dockerize` option requires Ferrum 0.17.2 or newer. With an older Ferrum
-version, pass the browser option explicitly:
-
-```ruby
-Capybara::Cuprite::Driver.new(
-  app,
-  browser_options: { "no-sandbox" => nil }
-)
-```
-
-Both approaches disable the browser's sandbox, so do not use them merely
+It disables the browser's sandbox, so do not use it merely
 because Docker is involved. Prefer running the browser as a non-root user with
 a working sandbox when possible.
 
@@ -86,6 +76,10 @@ end
 `Cuprite`-specific options are:
 
 * options `Hash`
+  * `:js_errors` (Boolean) - re-raise JavaScript errors from the page as `Ferrum::JavaScriptError`, `false` by default
+  * `:pending_connection_errors` (Boolean) - raise `Capybara::Cuprite::PendingConnectionsError` from `visit` when the
+    page doesn't load in time, `true` by default
+  * `:screen_size` (Array) - size used by `maximize_window`, `[1366, 768]` by default
   * `:raise_on_unhandled_modal` (Boolean) - When set to `false`, output a warning. When set to `true`, raise
     `Capybara::Cuprite::UnhandledModalError` instead. The dialog is always auto-accepted either way; the raise is
     deferred and surfaces on the next command sent to the browser. In practice that's almost always the same action
@@ -202,7 +196,7 @@ Use Ferrum's cookies to inspect and manipulate cookies:
 cookies = page.driver.current_page.cookies
 cookies.set(name: "stealth", value: "omg")
 cookies["stealth"].value # => "omg"
-cookies.all # => { "stealth" => #<Ferrum::Cookies::Cookie ...> }
+cookies.to_a # => [#<Ferrum::Cookies::Cookie ...>]
 cookies.remove(name: "stealth")
 cookies.clear
 ```
