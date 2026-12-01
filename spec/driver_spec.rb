@@ -156,10 +156,10 @@ describe Capybara::Cuprite::Driver do
       driver&.quit
     end
 
-    it "extends the browser's world with :extensions" do
+    it "extends the browser's world with :init_scripts" do
       extended_driver = Capybara::Cuprite::Driver.new(
         @session.app,
-        extensions: [File.expand_path("support/geolocation.js", __dir__)]
+        init_scripts: [File.expand_path("support/geolocation.js", __dir__)]
       )
 
       extended_driver.visit session_url("/cuprite/requiring_custom_extension")

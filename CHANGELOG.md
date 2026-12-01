@@ -3,6 +3,8 @@
 ### Added
 
 ### Changed
+- Cuprite adds its JavaScript through Ferrum's `:init_scripts`. Ferrum deprecates `:extensions`, pass your scripts as
+  `:init_scripts`
 - Ferrum's `ExecutionContextDestroyedError` and `ForeignObjectError`, which replace `NodeNotFoundError` for a command
   cut off by a navigation and for a node from another page or world, raise `ObsoleteNode` from node commands and make
   Capybara find the element again

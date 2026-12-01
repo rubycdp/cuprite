@@ -55,13 +55,13 @@ after { page.driver.current_page.console.each { |message| warn(message) } }
 
 ## Preloading scripts
 
-Use the `:extensions` option to load scripts into every page before any other
+Use the `:init_scripts` option to load scripts into every page before any other
 script runs:
 
 ```ruby
 Capybara::Cuprite::Driver.new(
   app,
-  extensions: [
+  init_scripts: [
     "/path/to/script.js",
     { source: "window.TESTING = true" }
   ]
