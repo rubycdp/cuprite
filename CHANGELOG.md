@@ -7,6 +7,8 @@
 ### Fixed
 
 ### Removed
+- `url_blocklist=`, `url_allowlist=`, their aliases, their readers and `raise_on_unhandled_modal=` on `driver.browser`,
+  deprecated in 0.22, use them on `driver`
 
 
 ## [0.22](https://github.com/rubycdp/cuprite/compare/v0.21...v0.22) ##
