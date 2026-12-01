@@ -4,6 +4,6 @@ module Capybara
   # Capybara driver for Chrome, built on Ferrum. See {Driver}.
   module Cuprite
     # The version of the gem.
-    VERSION = "0.21"
+    VERSION = "0.22"
   end
 end

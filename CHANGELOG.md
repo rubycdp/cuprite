@@ -1,8 +1,18 @@
-## [Unreleased](https://github.com/rubycdp/cuprite/compare/v0.21...main) ##
+## [Unreleased](https://github.com/rubycdp/cuprite/compare/v0.22...main) ##
 
 ### Added
 
 ### Changed
+
+### Fixed
+
+### Removed
+
+
+## [0.22](https://github.com/rubycdp/cuprite/compare/v0.21...v0.22) ##
+
+### Changed
+- Requires Ferrum 0.22, see its [changelog](https://github.com/rubycdp/ferrum/blob/main/CHANGELOG.md)
 - Cuprite adds its JavaScript through Ferrum's `:init_scripts`. Ferrum deprecates `:extensions`, pass your scripts as
   `:init_scripts`
 - Ferrum's `ExecutionContextDestroyedError` and `ForeignObjectError`, which replace `NodeNotFoundError` for a command
@@ -22,8 +32,6 @@
 ### Deprecated
 - `url_blocklist=`, `url_allowlist=`, their aliases, their readers and `raise_on_unhandled_modal=` on `driver.browser`,
   will be removed in 1.0. They moved to `driver` and warn on the browser [#399]
-
-### Fixed
 
 ### Removed
 - `CUPRITE_DEBUG`, deprecated in 0.21, use `CUPRITE_LOG=*` [#396]
