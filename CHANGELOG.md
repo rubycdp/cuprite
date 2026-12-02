@@ -8,6 +8,7 @@
 ### Fixed
 
 ### Removed
+- Ruby 3.2 support, Cuprite requires Ruby 3.3 or newer
 - `url_blocklist=`, `url_allowlist=`, their aliases, their readers and `raise_on_unhandled_modal=` on `driver.browser`,
   deprecated in 0.22, use them on `driver`
 

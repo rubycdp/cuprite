@@ -87,3 +87,7 @@ methods were on `page.driver.browser`.
 - `Capybara::Cuprite::PendingConnectionsError` subclasses `Ferrum::StatusError` instead of
   `Ferrum::PendingConnectionsError`.
 - The `:extensions` option is deprecated in Ferrum, pass your scripts as `:init_scripts`.
+
+### 1.0
+
+- Ruby 3.3 or newer is required.
