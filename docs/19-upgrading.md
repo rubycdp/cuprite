@@ -91,3 +91,4 @@ methods were on `page.driver.browser`.
 ### 1.0
 
 - Ruby 3.3 or newer is required.
+- Ferrum 1.0 is required, it removes what Ferrum 0.22 deprecated, such as the `:extensions` option.

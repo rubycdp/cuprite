@@ -4,6 +4,7 @@
 - [Upgrading to 1.0](docs/19-upgrading.md) lists every breaking change since 0.20
 
 ### Changed
+- Requires Ferrum 1.0, see its [changelog](https://github.com/rubycdp/ferrum/blob/main/CHANGELOG.md)
 
 ### Fixed
 
