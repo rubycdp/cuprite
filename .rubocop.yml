@@ -12,49 +12,33 @@ Naming/MethodParameterName:
     - x
     - y
 
-Style/OptionalBooleanParameter:
-  Enabled: false
-
 Style/StringLiterals:
   EnforcedStyle: double_quotes
 
 Style/ArgumentsForwarding:
   UseAnonymousForwarding: false
 
-Style/MultilineBlockChain:
-  Exclude:
-    - spec/**/*
-
-Style/Documentation:
-  Enabled: false
-
 Metrics/BlockLength:
   Exclude:
     - spec/**/*
-    - "*.gemspec"
-
-Metrics/ParameterLists:
-  Max: 6
 
 Metrics/AbcSize:
-  Max: 66
+  Max: 37
 
 Metrics/ClassLength:
-  Max: 310
+  Max: 300
 
 Metrics/CyclomaticComplexity:
-  Max: 14
+  Max: 9
 
 Metrics/MethodLength:
-  Max: 52
+  Max: 41
 
 Metrics/ModuleLength:
-  Exclude:
-    - spec/**/*
-  Max: 602
+  Max: 200
 
 Metrics/PerceivedComplexity:
-  Max: 15
+  Max: 9
 
 plugins:
   - rubocop-rake
