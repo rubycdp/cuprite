@@ -14,7 +14,7 @@
   deprecated in 0.22, use them on `driver`
 
 
-## [0.22](https://github.com/rubycdp/cuprite/compare/v0.21...v0.22) ##
+## [0.22](https://github.com/rubycdp/cuprite/compare/v0.21...v0.22) - (Dec 1, 2026) ##
 
 ### Changed
 - Requires Ferrum 0.22, see its [changelog](https://github.com/rubycdp/ferrum/blob/main/CHANGELOG.md)
@@ -46,7 +46,7 @@
   `driver.current_page`, and the driver for the URL lists and `raise_on_unhandled_modal` [#399]
 
 
-## [0.21](https://github.com/rubycdp/cuprite/compare/v0.20.1...v0.21) ##
+## [0.21](https://github.com/rubycdp/cuprite/compare/v0.20.1...v0.21) - (Nov 25, 2026) ##
 
 ### Added
 - `Node#style` reads computed styles in one call, Capybara no longer falls back to its own script after
@@ -116,14 +116,14 @@
 - `CUPRITE_TRIGGER_CLICK_WAIT`, use Ferrum's `FERRUM_NAVIGATION_WAIT`, which real clicks use too
 
 
-## [0.20.1](https://github.com/rubycdp/cuprite/compare/v0.20...v0.20.1) ##
+## [0.20.1](https://github.com/rubycdp/cuprite/compare/v0.20...v0.20.1) - (Nov 8, 2026) ##
 
 ### Fixed
 - `scroll_to` with an element or a location waits for the scroll like `scroll_to(x, y)` and `scroll_by` already do,
   instead of making Ferrum warn that the script returns a promise [#362]
 
 
-## [0.20](https://github.com/rubycdp/cuprite/compare/v0.19...v0.20) ##
+## [0.20](https://github.com/rubycdp/cuprite/compare/v0.19...v0.20) - (Oct 30, 2026) ##
 
 ### Changed
 - Node helpers on `Capybara::Cuprite::Browser` (`value`, `set`, `select`, `visible_text`, `drag`, etc.) are private, use
@@ -187,7 +187,7 @@
 - `Driver#pause`, use `binding.irb` with `headless: false`, or `Driver#debug`
 
 
-## [0.19](https://github.com/rubycdp/cuprite/compare/v0.18...v0.19) ##
+## [0.19](https://github.com/rubycdp/cuprite/compare/v0.18...v0.19) - (Oct 16, 2026) ##
 
 ### Added
 - `:emulate` driver option to emulate a device listed in Chrome DevTools with its user agent, e.g.
@@ -222,7 +222,7 @@
 - Finders with `exact_text: true` raised `InvalidSelector` because Capybara appended an empty `[]` predicate to the
   XPath [#256]
 
-## [0.18](https://github.com/rubycdp/cuprite/compare/v0.17...v0.18) ##
+## [0.18](https://github.com/rubycdp/cuprite/compare/v0.17...v0.18) - (Sep 3, 2026) ##
 
 ### Added
 - Support time inputs [#245]
@@ -250,7 +250,7 @@
 ### Removed
 
 
-## [0.17](https://github.com/rubycdp/cuprite/compare/v0.16...v0.17) ##
+## [0.17](https://github.com/rubycdp/cuprite/compare/v0.16...v0.17) - (May 11, 2025) ##
 
 ### Added
 
