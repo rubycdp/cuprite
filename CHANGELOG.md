@@ -1,12 +1,10 @@
-## [Unreleased](https://github.com/rubycdp/cuprite/compare/v0.22...main) ##
+## [1.0](https://github.com/rubycdp/cuprite/compare/v0.22...v1.0) - (Dec 2, 2026) ##
 
 ### Added
 - [Upgrading to 1.0](docs/19-upgrading.md) lists every breaking change since 0.20
 
 ### Changed
 - Requires Ferrum 1.0, see its [changelog](https://github.com/rubycdp/ferrum/blob/main/CHANGELOG.md)
-
-### Fixed
 
 ### Removed
 - Ruby 3.2 support, Cuprite requires Ruby 3.3 or newer
