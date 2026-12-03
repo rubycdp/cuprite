@@ -253,6 +253,14 @@ If you are experiencing slower run times, consider creating a URL allowlist of
 domains that are essential or a blocklist of domains that are not essential,
 such as ad networks or analytics, to your testing environment.
 
+## Sponsorship
+
+If you or your company use Cuprite, please consider [sponsoring its development](https://github.com/sponsors/rubycdp).
+Sponsorship pays for maintenance, bug fixes and new features.
+
+We don't sell advertising: no backlinks, SEO placements, banners or promotion of any kind in the README, documentation
+or website. Please don't email us about it.
+
 ## License
 
 The gem is available as open source under the terms of the
