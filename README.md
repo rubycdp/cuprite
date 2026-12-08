@@ -36,7 +36,14 @@ Capybara.register_driver(:cuprite) do |app|
 end
 ```
 
-If Chrome or Chromium cannot use its sandbox inside a container—for example,
+With Docker, run the browser from our `ghcr.io/rubycdp/chrome` or `ghcr.io/rubycdp/chromium` images and connect to it
+with `url:`, they replace browserless without its bugs, see [Docker](https://docs.rubycdp.com/docs/cuprite/docker):
+
+```ruby
+Capybara::Cuprite::Driver.new(app, url: "http://chrome:3000")
+```
+
+If Chrome or Chromium has to run in your own container and cannot use its sandbox there—for example,
 because it runs as `root`—enable Ferrum's container mode:
 
 ```ruby
