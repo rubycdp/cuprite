@@ -71,19 +71,49 @@ publish the port beyond localhost or a private network.
 
 Ferrum's [Docker](/docs/ferrum/docker) page has all the settings, launch options and endpoints.
 
+### Why not browserless
+
+Most remote Chrome bugs reported to Cuprite and Ferrum come from browserless being too clever, not from Chrome or
+CDP. Our images were built to make them impossible:
+
+- **Your browser is left alone.** browserless keeps its own Puppeteer connection to your Chrome, which resets the
+  viewport to 800x600 ([ferrum#592](https://github.com/rubycdp/ferrum/issues/592)) and sets its own download folder
+  ([#279](https://github.com/rubycdp/cuprite/issues/279)), so `window_size:` and downloads break in ways that are hard
+  to trace. In our images nothing besides Cuprite talks to Chrome.
+- **Tests are isolated.** browserless opens a startup window whose context can't be cleaned, so cookies and storage
+  leak from one test to the next ([ferrum#578](https://github.com/rubycdp/ferrum/issues/578),
+  [ferrum#540](https://github.com/rubycdp/ferrum/issues/540)). Our images start Chrome without it, and `reset` really
+  resets.
+- **No surprise timeouts.** browserless v2 kills sessions after 30 seconds by default
+  ([ferrum#501](https://github.com/rubycdp/ferrum/issues/501)), which ends long tests and debugging sessions. Our
+  images have no session timeout unless you set `TIMEOUT`.
+- **Connecting just works.** browserless v2 reports `0.0.0.0` as the WebSocket host
+  ([ferrum#501](https://github.com/rubycdp/ferrum/issues/501)), leaves `User-Agent` out of `/json/version`
+  ([#300](https://github.com/rubycdp/cuprite/issues/300)), loses `?token=` on the way
+  ([ferrum#216](https://github.com/rubycdp/ferrum/issues/216)) and needs a `/chrome` path. Our images return the
+  session's own metadata and an address you can reach, with the query kept.
+- **Errors are real errors.** When a limit is hit, browserless writes a raw `HTTP 408` onto a socket that is already a
+  WebSocket ([ferrum#538](https://github.com/rubycdp/ferrum/issues/538)). Our images answer `429` with `Retry-After`
+  before the connection is upgraded.
+- **Nothing piles up.** With browserless, `quit` doesn't end the session
+  ([ferrum#418](https://github.com/rubycdp/ferrum/issues/418)) and orphaned and zombie Chrome processes accumulate
+  ([ferrum#505](https://github.com/rubycdp/ferrum/issues/505), [ferrum#364](https://github.com/rubycdp/ferrum/issues/364)).
+  Our images stop each Chrome with its whole process tree when the connection closes.
+- **Smaller and native everywhere.** About 1 GB instead of 3 GB, under 500 MB compressed, and both images run natively
+  on amd64 and arm64, while browserless's `chrome` image is amd64 only
+  ([ferrum#270](https://github.com/rubycdp/ferrum/issues/270)).
+- **Same defaults as locally.** The default flags are Ferrum's, not Puppeteer's, so a test behaves the same against
+  the container as against a Chrome on your machine.
+
 ### Coming from browserless
 
-Usually you swap the image and connect to `/`, and the bugs browserless brings with it go away:
+Usually you swap the image and connect to `/`. Port 3000, the `CONCURRENT`, `QUEUED`, `TIMEOUT` and `EXTERNAL`
+variables and the `launch` and `timeout` query parameters work the same. What you won't find:
 
-- Its own Puppeteer connection resets the viewport to 800x600 and sets its own download folder
-  ([#279](https://github.com/rubycdp/cuprite/issues/279)). Our images leave your browser alone.
-- The startup window's context can't be cleaned, so cookies and storage leak from one test to the next. Our images
-  start Chrome without it, and `reset` really isolates tests.
-- v2 kills sessions after 30 seconds by default. Our images have no session timeout unless you set `TIMEOUT`.
-- v2 leaves `User-Agent` out of `/json/version` ([#300](https://github.com/rubycdp/cuprite/issues/300)) and reports
-  `0.0.0.0` as the WebSocket host. Our images return the session's real metadata and an address you can reach.
-- There are no REST APIs, tokens, `/chrome` paths or `/workspace`: Cuprite does everything over CDP, and files go
-  through mounts.
+- the REST APIs (`/screenshot`, `/pdf`, `/function` and the rest), since Cuprite does all of that over CDP;
+- tokens, so keep the port private;
+- the `/chrome` and `/chromium` paths, since an image has one browser;
+- `/workspace`, `DATA_DIR` and `DOWNLOAD_DIR`, since files go through mounts.
 
 The full comparison is on Ferrum's [Docker](/docs/ferrum/docker#coming-from-browserless) page.
 
